@@ -12,7 +12,7 @@ $(document).ready(function()
 
 });
 
-var bgPage = chrome.extension.getBackgroundPage();
+var bgPage = browser.extension.getBackgroundPage();
 
 window.onload = SetupScreen;
 
@@ -38,9 +38,9 @@ function SetupScreen()
     document.getElementById("readLaterIncludeTotal").selectedIndex = bgPage.options.readlaterincludetotal;
     document.getElementById("loadLinksInBackground").selectedIndex = bgPage.options.loadlinksinbackground;
     
-    chrome.bookmarks.getTree(FillFolderList);    
+    browser.bookmarks.getTree(FillFolderList);    
     ShowDateSample(false);
-    document.getElementById("homePageURL").innerText = chrome.extension.getURL("viewer.html");
+    document.getElementById("homePageURL").innerText = browser.extension.getURL("viewer.html");
     
     if(bgPage.snifferID != null)
     {

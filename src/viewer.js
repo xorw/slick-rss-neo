@@ -6,17 +6,18 @@ $(document).ready(function()
 	$('#markAllRead').click(function(){MarkAllFeedsRead();});
 	$('#refreshButton').click(function(){bgPage.CheckForUnreadStart(selectedFeedKey);});
 	$('#markFeedReadButton').click(function(){MarkFeedRead(feeds[selectedFeedKey].id);});
-	$('#showOptions').click(function(){chrome.tabs.create({url:'options.html'});});
+	$('#showOptions').click(function(){browser.tabs.create({url:'options.html'});});
 	$('#addFeeds').click(function(){window.location = 'manage.html';});
 });
 
-var bgPage = chrome.extension.getBackgroundPage();
+var bgPage = browser.extension.getBackgroundPage();
 var options = bgPage.options;
 var feeds = bgPage.feeds;
 var selectedFeedKey = null;
 var feedReadToID = null;
 
-var port = chrome.extension.connect({name: "viewerPort"});
+// var port = browser.extension.connect({name: "viewerPort"});
+var port = browser.runtime.connect({name: "viewerPort"});
 
 port.onMessage.addListener(function(msg)
 {
@@ -699,7 +700,7 @@ function ClickBuilder(el, newFunction)
 // central function to control creation of tabs so we can put them in the background
 function LinkProxy(uRL)
 {
-    chrome.tabs.create({url:uRL, selected: !bgPage.options.loadlinksinbackground});    
+    browser.tabs.create({url:uRL, selected: !bgPage.options.loadlinksinbackground});    
 }
 
 

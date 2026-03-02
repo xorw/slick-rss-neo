@@ -1,12 +1,12 @@
 
-var bgPage = chrome.extension.getBackgroundPage();
+var bgPage = browser.extension.getBackgroundPage();
 
 $(document).ready(function()
 {
 	$('#close').click(function(){window.close();});
 	
 	if(bgPage.options.feedsource == 1)
-	        chrome.bookmarks.get(bgPage.options.feedfolderid, ExportBookmarks);
+	        browser.bookmarks.get(bgPage.options.feedfolderid, ExportBookmarks);
 	    else
     		ExportFeeds();
 });
@@ -20,7 +20,7 @@ $(document).ready(function()
 // exports opml -> bookmarks
 function ExportBookmarks(startNode)
 {
-	chrome.bookmarks.getChildren(startNode[0].id, function(nodes)
+	browser.bookmarks.getChildren(startNode[0].id, function(nodes)
 	{
 	    var opml = "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?><opml version=\"2.0\">\n<head><title>Slick RSS OPML Export</title></head>\n<body>";
 

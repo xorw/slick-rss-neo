@@ -17,13 +17,18 @@ var refreshFeed = false;
 var readLaterFeedID = 9999999999;
 var viewPortTabID = null;
 
-chrome.browserAction.onClicked.addListener(ButtonClicked);
-chrome.extension.onRequestExternal.addListener(ExternalRequest);
-chrome.extension.onConnect.addListener(InternalConnection);
-chrome.bookmarks.onChanged.addListener(BookmarkChanged);
-chrome.bookmarks.onCreated.addListener(CheckFeedChange);
-chrome.bookmarks.onMoved.addListener(CheckFeedChange);
-chrome.bookmarks.onRemoved.addListener(CheckFeedChange);
+browser.browserAction.onClicked.addListener(ButtonClicked);
+
+// TODO: investigate what is was used for...
+// browser.extension.onRequestExternal.addListener(ExternalRequest);
+
+// browser.extension.onConnect.addListener(InternalConnection);
+browser.runtime.onConnect.addListener(InternalConnection);
+
+browser.bookmarks.onChanged.addListener(BookmarkChanged);
+browser.bookmarks.onCreated.addListener(CheckFeedChange);
+browser.bookmarks.onMoved.addListener(CheckFeedChange);
+browser.bookmarks.onRemoved.addListener(CheckFeedChange);
 
 DoUpgrades();
 GetFeeds(function()
@@ -58,14 +63,14 @@ function ButtonClicked (tab)
 {
     if(viewerPort == null)
     {
-        chrome.tabs.create({url:"viewer.html"}, function(tab)
+        browser.tabs.create({url:"viewer.html"}, function(tab)
         {
         	viewerPortTabID = tab.id;
         });
     }
     else
     {
-        chrome.tabs.update(viewerPortTabID, {selected : true});
+        browser.tabs.update(viewerPortTabID, {selected : true});
     }
 }
 
@@ -75,7 +80,7 @@ function ExternalRequest(request, sender, sendResponse)
     {
         if(options.feedsource == 1)
         {
-            chrome.bookmarks.create({parentId: options.feedfolderid, title: request.title, url: request.url}, null);
+            browser.bookmarks.create({parentId: options.feedfolderid, title: request.title, url: request.url}, null);
         }
         else
         {
@@ -111,7 +116,7 @@ function ExternalRequest(request, sender, sendResponse)
             {
                 if(options.feedsource == 1)
                 {
-                    chrome.bookmarks.remove(feeds[i].id);
+                    browser.bookmarks.remove(feeds[i].id);
                 }
                 else
                 {
@@ -134,7 +139,7 @@ function ExternalRequest(request, sender, sendResponse)
         snifferName = request.name;
         snifferVersion = request.version;
 
-        chrome.extension.sendRequest(snifferID, feeds);
+        browser.extension.sendRequest(snifferID, feeds);
     }
 }
 
@@ -211,7 +216,7 @@ function GetFeeds(callBack)
     }
     else
     {
-        chrome.bookmarks.getChildren(options.feedfolderid, GetFeedFolderChildren);
+        browser.bookmarks.getChildren(options.feedfolderid, GetFeedFolderChildren);
     }
 }
 
@@ -252,7 +257,7 @@ function UpdateSniffer()
 {
     if(snifferID != null)
     {
-        chrome.extension.sendRequest(snifferID, feeds, function(response)
+        browser.extension.sendRequest(snifferID, feeds, function(response)
         {
             snifferName = response.name;
             snifferVersion = response.version;
@@ -265,7 +270,7 @@ function BookmarkChanged(id, changeInfo)
 {
     if(options.feedsource == 1)
     {
-        chrome.bookmarks.get(id, function(node)
+        browser.bookmarks.get(id, function(node)
         {
             for(var i = 0;i < feeds.length; i++)
             {
@@ -339,7 +344,7 @@ function GetRandomID()
 function GetManifest()
 {
     var req = new XMLHttpRequest();
-    req.open("GET", chrome.extension.getURL("manifest.json"), false);
+    req.open("GET", browser.extension.getURL("manifest.json"), false);
     req.send(null);
 
     if(req.readyState == 4)
@@ -385,7 +390,7 @@ function DoUpgrades()
         
         if(result)
         {           
-            chrome.tabs.create({url:"https://groups.google.com/d/forum/slick-rss"});
+            browser.tabs.create({url:"https://groups.google.com/d/forum/slick-rss"});
         }
     }
     
@@ -429,7 +434,7 @@ function UpdateUnreadBadge()
     unreadTotal = total;
 
     // update badge
-    chrome.browserAction.setBadgeText({text: str});
+    browser.browserAction.setBadgeText({text: str});
 
     // update title
     if(viewerPort != null)

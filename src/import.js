@@ -1,5 +1,5 @@
 
-var bgPage = chrome.extension.getBackgroundPage();
+var bgPage = browser.extension.getBackgroundPage();
 
 $(document).ready(function()
 {
@@ -18,7 +18,7 @@ function Import()
     
     if(bgPage.options.feedsource == 1)
     {
-        chrome.bookmarks.get(bgPage.options.feedfolderid, ImportBookmarks);        
+        browser.bookmarks.get(bgPage.options.feedfolderid, ImportBookmarks);        
     } 
     else    
     {
@@ -45,7 +45,7 @@ function ImportBookmarks(startNode)
     {
         if(nodes[i].getAttribute("type") == "rss")
         {
-            chrome.bookmarks.create({parentId: startNode[0].id, "title" : nodes[i].getAttribute("text"), "url" : nodes[i].getAttribute("xmlUrl")}, null);
+            browser.bookmarks.create({parentId: startNode[0].id, "title" : nodes[i].getAttribute("text"), "url" : nodes[i].getAttribute("xmlUrl")}, null);
             importCount ++;
         }
     }

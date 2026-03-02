@@ -1,5 +1,5 @@
 
-var bgPage = chrome.extension.getBackgroundPage();
+var bgPage = browser.extension.getBackgroundPage();
 var options = bgPage.options;
 var feeds = bgPage.feeds;
 var lastBadRow = null;
