@@ -10,7 +10,7 @@
   "permissions"	: ["http://*/", "https://*/", "tabs", "bookmarks"],
   "applications": {
     "gecko": {
-      "id": "c5f6800d8c5a74685264b13c11920978012888e6@temporary-addon"
+      "id": "e59f0cb45ba48e1c2c196c40961ad1684bddc103@temporary-addon"
     }
   }
 }
